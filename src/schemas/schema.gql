@@ -1,0 +1,63 @@
+scalar DateTime
+scalar Decimal
+
+type User {
+  _id: ID!
+  name: String
+  email: String
+  role: String
+}
+
+type Category {
+  _id: ID!
+  name: String
+  description: String
+}
+
+type Product {
+  _id: ID!
+  name: String
+  description: String
+  price: Float
+  category: Category
+  inStock: Boolean
+  createdAt: DateTime
+}
+
+input ProductFilter {
+  categoryIds: [ID!]
+  minPrice: Float
+  maxPrice: Float
+  inStock: Boolean
+  search: String
+}
+
+type ProductPage {
+  totalCount: Int!
+  items: [Product!]!
+}
+
+type Query {
+  products(offset: Int = 0, limit: Int = 20, sortBy: String, filter: ProductFilter): ProductPage!
+  product(id: ID!): Product
+  categories: [Category!]!
+  me: User
+}
+
+input CreateProductInput {
+  name: String!
+  description: String
+  price: Float!
+  categoryId: ID!
+  inStock: Boolean = true
+}
+
+type Mutation {
+  createProduct(input: CreateProductInput!): Product
+  login(email: String!, password: String!): String
+}
+
+schema {
+  query: Query
+  mutation: Mutation
+}
